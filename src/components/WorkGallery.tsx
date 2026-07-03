@@ -5,8 +5,7 @@ import { AnimatePresence } from "framer-motion";
 import SectionTag from "./SectionTag";
 import VideoLightbox from "./VideoLightbox";
 import ProjectCard from "./ProjectCard";
-import { categories, projects, type Category, type Project } from "@/lib/projects";
-import { toEmbed } from "@/lib/site";
+import { categories, playback, projects, type Category, type Project } from "@/lib/projects";
 
 type Filter = "All" | Category;
 
@@ -82,7 +81,7 @@ export default function WorkGallery() {
       </section>
 
       <VideoLightbox
-        embedUrl={active ? toEmbed(active.videoUrl) : null}
+        source={active ? playback(active) : null}
         title={active?.title}
         onClose={() => setActive(null)}
       />

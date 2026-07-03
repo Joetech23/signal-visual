@@ -6,8 +6,7 @@ import { AnimatePresence } from "framer-motion";
 import SectionTag from "./SectionTag";
 import ProjectCard from "./ProjectCard";
 import VideoLightbox from "./VideoLightbox";
-import { featuredProjects, projects, type Project } from "@/lib/projects";
-import { toEmbed } from "@/lib/site";
+import { featuredProjects, playback, projects, type Project } from "@/lib/projects";
 
 export default function FeaturedWork() {
   const [active, setActive] = useState<Project | null>(null);
@@ -44,7 +43,7 @@ export default function FeaturedWork() {
       </div>
 
       <VideoLightbox
-        embedUrl={active ? toEmbed(active.videoUrl) : null}
+        source={active ? playback(active) : null}
         title={active?.title}
         onClose={() => setActive(null)}
       />

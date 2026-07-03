@@ -1,27 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { forwardRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import type { Project } from "@/lib/projects";
 
-export default function ProjectCard({
-  project,
-  index,
-  onPlay,
-  priority = false,
-}: {
+interface ProjectCardProps {
   project: Project;
   index: number;
   onPlay: (p: Project) => void;
   /** Load the thumbnail eagerly (use for the first, above-the-fold cards). */
   priority?: boolean;
-}) {
+}
+
+// forwardRef is required so AnimatePresence mode="popLayout" (used on /work)
+// can measure the card during filter transitions.
+const ProjectCard = forwardRef<HTMLButtonElement, ProjectCardProps>(function ProjectCard(
+  { project, index, onPlay, priority = false },
+  ref
+) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
 
   return (
     <motion.button
+      ref={ref}
       initial={{ opacity: 0, y: 22 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.97 }}
@@ -95,4 +98,6 @@ export default function ProjectCard({
       </div>
     </motion.button>
   );
-}
+});
+
+export default ProjectCard;
